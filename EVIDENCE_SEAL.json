@@ -1,0 +1,10 @@
+{
+  "PROTOCOL.md": "7bc6ded4e41049bedf6fee61e027045a65a0320f867580e6891c2bf0f17cd152",
+  "SOURCE_PIN.json": "93840200ac1a763736a2edf4e37fe75014d5166446d0695297a8c3e731e223f8",
+  "STUDY_INPUTS.json": "6cacb5f27416d752fc968e99a7e8a6f71a17411771ed7cac2a6bef30c80d556f",
+  "study/run.py": "43da0b41658ba1370447e59aee21fc08ca2340b1277b63de70e62fdb3a3f9a31",
+  "study/check.py": "de6649dae5e50185d1666e214581b64d1d779f8e3e69a79a83ed667027df1232",
+  "results/first/records.json": "7e752d7b63d4f5803d2b376bcd9524d64dfb3fc6e13e7cee4974088bf54749d7",
+  "results/first/summary.json": "334c8d409f9ad2f0a0f357af2244f32d13e0d7673e7f7411d16285e9956c5273",
+  "results/first/score-vectors.npz": "278773091ff3c69c0808b7a557347c64e5fc760f93ab1be5a70a5a95b04fa161"
+}
