@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Pair Scout · Inspect the source that moved</title>
+    <meta
+      name="description"
+      content="A source-abstract retrieval study related to Xiang Anthony Chen and colleagues’ RAGPPI benchmark. Compare fixed lexical controls across500gold queries."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=optional"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <a href="#desk" class="skip">Skip to source review</a>
+    <header>
+      <a class="brand" href="#">Pair Scout</a>
+      <nav aria-label="Main">
+        <a href="#study">Study</a
+        ><a href="https://github.com/Harsh23Kashyap/pair-scout"
+          >Code & evidence</a
+        ><button id="theme">Dark mode</button>
+      </nav>
+    </header>
+    <main>
+      <section class="opening">
+        <p class="eyebrow">
+          A retrieval study related to Xiang “Anthony” Chen and colleagues’
+          RAGPPI benchmark
+        </p>
+        <h1>An extra ranking rule lost two sources.</h1>
+        <p>
+          I tested whether giving both protein names priority would help source
+          retrieval. It raised top-one recovery slightly, but lost two assigned
+          sources in the registered top-five test.
+        </p>
+        <div class="finding">
+          <p>
+            <strong>493 / 500</strong><span>Entity-only BM25, top five</span>
+          </p>
+          <p>
+            <strong>491 / 500</strong
+            ><span>Protein-pair coverage reranking</span>
+          </p>
+          <p>
+            <strong>0 fixes · 2 losses</strong
+            ><span>Closed corpus of 4,220 abstracts</span>
+          </p>
+        </div>
+        <a class="primary" href="#desk">Inspect a displaced source</a>
+        <p class="small">
+          These are saved retrieval results. Literal protein matches are not a
+          biomedical correctness judgment.
+        </p>
+      </section>
+      <section class="census">
+        <h2>Keep the cutoff visible</h2>
+        <p>
+          All three fixed methods, all 500 gold queries. The primary comparison
+          is pair coverage versus entity BM25 at five.
+        </p>
+        <div
+          class="chart-wrap"
+          role="region"
+          tabindex="0"
+          aria-label="Source recovery chart, horizontally scrollable"
+        >
+          <svg
+            id="curve"
+            viewBox="0 0 900 340"
+            role="img"
+            aria-labelledby="curve-title"
+          >
+            <title id="curve-title">
+              Assigned-source recovery at cutoffs one, five and ten
+            </title>
+          </svg>
+        </div>
+        <p class="small">
+          Vertical axis is zoomed to 88–100% recovery. Counts are also given in
+          the review below.
+        </p>
+      </section>
+      <section id="desk" aria-labelledby="desk-heading">
+        <div class="section-head">
+          <div>
+            <h2 id="desk-heading">Source review</h2>
+            <p>
+              Find a query, compare the rankings, and export the evidence with
+              your note.
+            </p>
+          </div>
+          <button id="export" disabled>Export review</button>
+        </div>
+        <p role="status" id="status">Loading and verifying the study index…</p>
+        <button id="retry" hidden>Retry saved evidence</button>
+        <div id="review-layout" hidden>
+          <section aria-label="Saved query selection" class="query-selection">
+            <label
+              >Search proteins or set number<input
+                id="search"
+                type="search"
+                placeholder="For example, CBP20 or Set_70" /></label
+            ><label
+              >View cases<select id="filter">
+                <option value="all">All 500 queries</option>
+                <option value="lost">Two top-five regressions</option>
+                <option value="misses">Entity BM25 top-five misses</option>
+              </select></label
+            >
+            <p id="list-count"></p>
+            <div
+              id="cases"
+              role="group"
+              aria-label="Saved protein-pair queries"
+            ></div>
+            <p id="empty" hidden>
+              No saved query matches. Try a shorter search or choose all
+              queries.
+            </p>
+            <div class="pagination">
+              <button id="previous">Previous page</button><span id="page"></span
+              ><button id="next">Next page</button>
+            </div>
+          </section>
+          <div class="review-main">
+            <div id="workspace" hidden>
+              <h3 id="query-title"></h3>
+              <p id="reference"></p>
+              <div class="review-controls">
+                <label
+                  >Comparison baseline<select id="baseline">
+                    <option value="entity_bm25">
+                      Entity BM25 — registered control
+                    </option>
+                    <option value="full_template">
+                      Full template — secondary control
+                    </option>
+                  </select></label
+                >
+                <div
+                  id="cutoffs"
+                  role="group"
+                  aria-label="Source recovery cutoff"
+                >
+                  <button data-k="1">Top 1</button
+                  ><button data-k="5" aria-pressed="true">Top 5</button
+                  ><button data-k="10">Top 10</button>
+                </div>
+              </div>
+              <p class="result" id="result" role="status"></p>
+              <div class="rank-map" tabindex="0" role="region" aria-label="Assigned source rank diagram, horizontally scrollable">
+                <svg
+                  id="rank-map"
+                  viewBox="0 0 740 170"
+                  role="img"
+                  aria-labelledby="rank-title"
+                >
+                  <title id="rank-title">
+                    Assigned source rank before and after reranking
+                  </title>
+                </svg>
+              </div>
+              <p class="small" id="ranks"></p>
+              <button id="walk">Walk the top ten</button>
+              <p class="small">
+                A finite tour of saved ranks. No model or retriever runs in this
+                page.
+              </p>
+              <div
+                class="table-wrap"
+                tabindex="0"
+                role="region"
+                aria-label="Top ten retrieval comparison"
+              >
+                <table>
+                  <caption id="table-caption">
+                    Top ten source candidates
+                  </caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Rank</th>
+                      <th scope="col">Baseline source</th>
+                      <th scope="col">Pair-priority source</th>
+                    </tr>
+                  </thead>
+                  <tbody id="ranking"></tbody>
+                </table>
+              </div>
+              <p class="small">
+                The PPI label identifies the source’s dataset row; it was
+                excluded from ranking features. Protein coverage counts literal
+                canonical names in the abstract. Neither field establishes
+                factual support.
+              </p>
+              <p>
+                <a
+                  id="source-link"
+                  href="https://huggingface.co/datasets/Youngseung/RAGPPI"
+                  >Inspect the pinned source dataset</a
+                >
+              </p>
+              <label class="note"
+                >Review note<textarea
+                  id="note"
+                  rows="3"
+                  placeholder="Which alias or source would you verify next?"
+                ></textarea>
+              </label>
+              <p class="small" id="note-status">
+                Notes stay in this browser when storage is available. Export
+                includes your current note.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="study">
+        <h2>What this experiment can tell us</h2>
+        <details>
+          <summary>Primary result, including the regressions</summary>
+          <p>
+            Entity-only BM25 recovers 493 assigned sources in the top five. The
+            pair-coverage rule recovers 491: a −0.4 percentage-point change,
+            with a paired protein-pair cluster bootstrap interval of −1.0 to 0.0
+            percentage points. There are zero fixes, two regressions and 498
+            ties. Its top-one count rises from 458 to 460, which does not
+            replace the negative registered primary result.
+          </p>
+          <p>
+            Set_70, IGHV3-53&gt;S, moves from rank 1 to 480; Set_137,
+            SE&gt;CBP20, moves from 2 to 8. The assigned abstracts have no
+            canonical whole-token matches under the registered coverage rule. An
+            absent literal name can reflect an alias or a different expression.
+            No rescue rule was tuned on these losses.
+          </p>
+        </details>
+        <details>
+          <summary>Method and independent verification</summary>
+          <p>
+            All 500 gold PPI strings query all 4,220 released abstracts.
+            Ground-truth answers and source PPI labels are excluded from ranking
+            features. BM25 parameters are fixed at k1=1.5 and b=0.75.
+            Full-template BM25 is a secondary control; entity-only BM25 is the
+            stronger primary control. The candidate sorts first by exact
+            canonical protein-name coverage, then entity BM25, then stable
+            source ID. There is no training or parameter selection.
+          </p>
+          <p>
+            An independent scalar checker reconstructs all 4,220,000 score
+            values, 2,110,000 coverage values, 1,500 full reference ranks and
+            top-ten lists, plus the 10,000-draw paired cluster interval. A
+            complete fresh run reproduces both JSON files and the full
+            score-vector archive byte for byte. Inputs and methods were
+            committed before scoring.
+          </p>
+        </details>
+        <details>
+          <summary>Paper and release differences</summary>
+          <p>
+            Youngseung Jeon and colleagues,
+            <a href="https://aclanthology.org/2026.eacl-long.203/"
+              >RAGPPI: Retrieval-Augmented Generation Benchmark for
+              Protein–Protein Interactions in Drug Discovery</a
+            >, EACL 2026. The complete 19-page paper, references and appendix
+            were read. The public release contains 500 gold and 3,720 silver
+            rows: 4,220 total. Some paper passages state 4,420; the tables and
+            conclusion state 4,220.
+          </p>
+          <p>
+            The paper’s paid generation, embedding and ensemble-evaluation
+            pipeline was not executed. This extension isolates assigned-source
+            retrieval and is not a reproduction of the paper’s reported
+            end-to-end accuracy. Upstream code has no root license and is not
+            redistributed. The pinned dataset is CC BY 4.0; attribution and
+            adaptation details remain in the repository.
+          </p>
+        </details>
+        <details>
+          <summary>Limits and next work</summary>
+          <p>
+            This is a small, closed, curated corpus with one assigned reference
+            per query. Other abstracts may be relevant without being labeled
+            positive. Recovering the assigned abstract does not establish
+            biomedical correctness, completeness or therapeutic usefulness. This
+            desk gives no clinical advice or generated biological answer.
+          </p>
+          <p>
+            Alias-aware retrieval and handling ambiguous short symbols are
+            useful next hypotheses. They have not been validated here. A new
+            test should be frozen on unused queries before treating either as an
+            improvement. The bootstrap interval is conditional on this corpus,
+            not a population or causal guarantee.
+          </p>
+        </details>
+      </section>
+    </main>
+    <footer>
+      Harsh Kashyap · Assigned-source retrieval evidence.
+      <a
+        href="https://huggingface.co/datasets/Youngseung/RAGPPI/tree/eb247d95374dd1e95ae4cbb28f323004768109d0"
+        >RAGPPI dataset</a
+      >, adapted under
+      <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    </footer>
+  </body>
+</html>

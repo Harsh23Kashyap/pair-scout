@@ -1,0 +1,9 @@
+# Pair Scout design contract
+
+Purpose: review a saved retrieval decision and see whether a protein-name heuristic displaced the assigned source. Do not generate biomedical answers. Main job is evidence triage, with all500cases retained and two regressions easy to find.
+
+Warm stone #f1eee7, navy ink #25323d, dusty blue #435f78, ochre #8a6022, quiet border #aea999. Barlow Condensed headings/IBM Plex Sans body. Compact opening across the page, not another split hero/card. Signature: source rank before/after, with an explicit beyond-top-ten endpoint. Wide desk with a paginated searchable left rail and source-linked comparison on the right. Responsive stack on phone; every button autoheight, no overlapping subtitles. Conditional details retain full method/results. Finite user-started top-ten inspection animation; static reduced-motion stepping and offscreen/visibility stop. Native cursor; scientific labels not editable. Project overrides generic toolbar/WYSIWYG/custom-cursor defaults.
+
+Lead with negative primary:493/500entityBM25 versus491/500paircoverage at5,0fixes2losses; top-one increase not substituted as success. Show allthree fixedmethods/cutoffs, but registeredprimary remainsentitybaselineat5. Literalcoverage does not establish biomedical support; assignedreference is incomplete relevance annotation. No end-to-endRAG/clinical-quality claim.
+
+Controls: search,casefilter,pagination,casebuttons,baselinechoice,cutoff1/5/10,finitewalk,sourceprovenance,reviewnotes,download. Data packs SHA256verified; invalid/missingpack hides stale workspace and disablesexport;retry. Test all500casechoices/25packs/2regressions,eachcontrol,export,404recovery,390/800/desktop,focus andscanner. Explicitmanualgapsretained. RequiredCCBYattributionanddatasetrevisionlinked;no upstreamunlicensedcode or paidAPIcalls.
