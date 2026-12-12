@@ -1,0 +1,5 @@
+build/
+sources/
+.venv/
+results/fresh/
+.DS_Store

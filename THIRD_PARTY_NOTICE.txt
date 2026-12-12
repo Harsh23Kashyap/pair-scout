@@ -1,0 +1,5 @@
+Dataset: Youngseung Jeon et al., RAGPPI, https://huggingface.co/datasets/Youngseung/RAGPPI/tree/eb247d95374dd1e95ae4cbb28f323004768109d0
+Dataset license: Creative Commons Attribution4.0 International, https://creativecommons.org/licenses/by/4.0/
+Adaptations: whitespace/NFKC normalization, lexical tokenization and independently computed retrieval results. Source data acquired separately; ground-truth answers excluded from ranking.
+Paper: https://aclanthology.org/2026.eacl-long.203/
+Upstream code repository has no root license; no upstream code is redistributed.

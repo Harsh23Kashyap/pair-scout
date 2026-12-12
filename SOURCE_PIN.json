@@ -1,0 +1,18 @@
+{
+  "code_repository": "https://github.com/youngseungjeon/RAGPPI",
+  "code_commit": "149c427658304c3d2d3c7e3c627adfc319b78de4",
+  "reviewed_files": {
+    "RAGPPI.py": "61941a49ec7f093a27a4dbe317778c9dee2734e6560ef62961cb02412bb3002b",
+    "Compute_max_similarity.py": "61f525b9c010a3f89f07ef21760edf47a29b55e0f9e6074e9c411d934bd6c48b",
+    "README.md": "11447ad241d0da607dc5a17c93be656717f1eb94bac1c47e288495f47d9167c2"
+  },
+  "code_license": "No rootlicensefound;upstreamcode not redistributed or executed",
+  "dataset": "Youngseung/RAGPPI",
+  "dataset_revision": "eb247d95374dd1e95ae4cbb28f323004768109d0",
+  "dataset_file": "GroundTruth.csv",
+  "dataset_sha256": "cbc5f60ba2cd356a3d486301ec3f3ad2327f745c461bbbc03609a87ead3ffaa1",
+  "dataset_card_sha256": "fa8b407013f8a8d05e6b88d2b0d8eca34b0b8ead1ccd610d3afdd43aee5caddd",
+  "dataset_license": "CC-BY-4.0",
+  "paper": "https://aclanthology.org/2026.eacl-long.203.pdf",
+  "paper_sha256": "e24d7557c1bbd7cde2fcd02f85da4c41227a76b9ddd7b7cd86e1d934e78b659f"
+}
