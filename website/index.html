@@ -6,13 +6,17 @@
     <title>Pair Scout · Inspect the source that moved</title>
     <meta
       name="description"
-      content="A source-abstract retrieval study related to Xiang Anthony Chen and colleagues’ RAGPPI benchmark. Compare fixed lexical controls across500gold queries."
+      content="A source-abstract retrieval study related to Xiang Anthony Chen and colleagues’ RAGPPI benchmark. Compare fixed lexical controls across 500 gold queries."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=optional"
       rel="stylesheet"
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%2325323d%27/%3E%3Cpath d=%27M6 10h20M6 22h20%27 stroke=%27%23f1eee7%27 stroke-width=%272%27/%3E%3Ccircle cx=%2710%27 cy=%2710%27 r=%273%27 fill=%27%23b4c8d8%27/%3E%3Ccircle cx=%2724%27 cy=%2722%27 r=%273%27 fill=%27%23dfc191%27/%3E%3C/svg%3E"
     />
     <link rel="stylesheet" href="style.css" />
     <script type="module" src="app.js"></script>
@@ -69,7 +73,7 @@
           class="chart-wrap"
           role="region"
           tabindex="0"
-          aria-label="Source recovery chart, horizontally scrollable"
+          aria-label="Assigned-source recovery at three cutoffs"
         >
           <svg
             id="curve"
@@ -82,12 +86,36 @@
             </title>
           </svg>
         </div>
-        <p class="small">
-          Vertical axis is zoomed to 88–100% recovery. Counts are also given in
-          the review below.
+        <p id="curve-status" class="small">
+          The recovery plot appears after the saved index is verified.
         </p>
+        <div id="curve-legend" class="curve-legend"></div>
+        <details class="census-details">
+          <summary>Read the nine recovery counts as a table</summary>
+          <div
+            class="table-wrap"
+            tabindex="0"
+            role="region"
+            aria-label="Assigned-source recovery counts"
+          >
+            <table>
+              <caption>
+                All 500 saved queries; percentages rounded to one decimal
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Method</th>
+                  <th scope="col">Top 1</th>
+                  <th scope="col">Top 5 (primary)</th>
+                  <th scope="col">Top 10</th>
+                </tr>
+              </thead>
+              <tbody id="census-rows"></tbody>
+            </table>
+          </div>
+        </details>
       </section>
-      <section id="desk" aria-labelledby="desk-heading">
+      <section id="desk" aria-labelledby="desk-heading" tabindex="-1">
         <div class="section-head">
           <div>
             <h2 id="desk-heading">Source review</h2>
@@ -115,6 +143,7 @@
               </select></label
             >
             <p id="list-count"></p>
+            <button id="clear-search" hidden>Show all queries</button>
             <div
               id="cases"
               role="group"
@@ -131,16 +160,17 @@
           </section>
           <div class="review-main">
             <div id="workspace" hidden>
-              <h3 id="query-title"></h3>
+              <h3 id="query-title" tabindex="-1"></h3>
+              <p id="selection-note" class="small" hidden></p>
               <p id="reference"></p>
               <div class="review-controls">
                 <label
                   >Comparison baseline<select id="baseline">
                     <option value="entity_bm25">
-                      Entity BM25 — registered control
+                      Entity BM25 (registered control)
                     </option>
                     <option value="full_template">
-                      Full template — secondary control
+                      Full template (secondary control)
                     </option>
                   </select></label
                 >
@@ -155,7 +185,12 @@
                 </div>
               </div>
               <p class="result" id="result" role="status"></p>
-              <div class="rank-map" tabindex="0" role="region" aria-label="Assigned source rank diagram, horizontally scrollable">
+              <div
+                class="rank-map"
+                tabindex="0"
+                role="region"
+                aria-label="Assigned source rank including beyond top ten"
+              >
                 <svg
                   id="rank-map"
                   viewBox="0 0 740 170"
@@ -168,13 +203,18 @@
                 </svg>
               </div>
               <p class="small" id="ranks"></p>
-              <button id="walk">Walk the top ten</button>
+              <button id="walk" disabled aria-describedby="walk-status">
+                Walk the top ten
+              </button>
+              <p id="walk-status" class="small" role="status">
+                No rank highlighted.
+              </p>
               <p class="small">
-                A finite tour of saved ranks. No model or retriever runs in this
-                page.
+                Highlights ten saved table rows, with pause and reduced-motion
+                stepping. No model or retriever runs in this page.
               </p>
               <div
-                class="table-wrap"
+                class="table-wrap ranking-scroll"
                 tabindex="0"
                 role="region"
                 aria-label="Top ten retrieval comparison"

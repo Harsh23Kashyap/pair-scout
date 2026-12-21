@@ -192,7 +192,8 @@ svg text {
     sans-serif;
 }
 #curve {
-  min-width: 900px;
+  min-width: 0;
+  height: 300px;
 }
 #desk {
   background: var(--paper);
@@ -284,7 +285,8 @@ select {
   color: var(--ochre);
 }
 #rank-map {
-  min-width: 700px;
+  min-width: 0;
+  height: 190px;
 }
 .rank-map {
   overflow-x: auto;
@@ -516,4 +518,98 @@ footer {
     animation: none !important;
   }
 }
-.third-fill{fill:var(--third)}
+.third-fill {
+  fill: var(--third);
+}
+
+#curve text,
+#rank-map text {
+  font-size: 14px;
+}
+.plot-grid {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+.rank-rail {
+  stroke: var(--muted);
+  stroke-width: 2;
+}
+.rank-gap {
+  stroke: var(--muted);
+  stroke-width: 2;
+  stroke-dasharray: 3 4;
+}
+.curve-legend {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  min-height: 72px;
+  margin: 16px 0;
+}
+.curve-legend p {
+  margin: 0;
+  font-size: 14px;
+}
+.curve-legend strong,
+.curve-legend span {
+  display: block;
+}
+.ranking-scroll {
+  max-height: 480px;
+  overflow: auto;
+}
+.ranking-scroll thead {
+  position: sticky;
+  top: 0;
+  background: var(--paper);
+}
+button,
+input,
+select,
+textarea {
+  border-color: var(--muted);
+}
+button[aria-pressed="true"]:hover {
+  background: var(--blue);
+  color: var(--paper);
+}
+#selection-note {
+  border-left: 2px solid var(--ochre);
+  padding-left: 12px;
+}
+#clear-search {
+  margin-bottom: 16px;
+}
+@media (max-width: 550px) {
+  .curve-legend {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    min-height: 156px;
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  button:not(:disabled),
+  .primary {
+    transition: transform 120ms ease;
+  }
+  button:not(:disabled):hover,
+  .primary:hover {
+    transform: translateY(-1px);
+  }
+  button:not(:disabled):active,
+  .primary:active {
+    transform: translateY(0);
+  }
+}
+
+#query-title {
+  overflow-wrap: anywhere;
+}
+@media print {
+  .ranking-scroll {
+    max-height: none;
+  }
+  .ranking-scroll thead {
+    position: static;
+  }
+}
