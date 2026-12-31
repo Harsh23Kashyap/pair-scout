@@ -320,7 +320,8 @@ async function loadCase(id, focusTarget) {
   $("#workspace").hidden = true;
   $("#export").disabled = true;
   $("#walk").disabled = true;
-  $("#retry").hidden = true;
+  if ($("#retry").getAttribute("aria-disabled") !== "true")
+    $("#retry").hidden = true;
   $("#status").textContent = "Loading and verifying " + id + "…";
   try {
     const q = index.queries.find((c) => c.id === id);
@@ -363,6 +364,7 @@ async function loadCase(id, focusTarget) {
         document.querySelector(`#cases button[data-id="${id}"]`) ||
         $("#query-title")
       ).focus({ preventScroll: true });
+    $("#retry").hidden = true;
     return true;
   } catch (e) {
     if (ticket !== request) return false;
@@ -394,7 +396,8 @@ async function loadIndex(focusRetry = false) {
   $("#review-layout").hidden = true;
   $("#export").disabled = true;
   $("#walk").disabled = true;
-  $("#retry").hidden = true;
+  if ($("#retry").getAttribute("aria-disabled") !== "true")
+    $("#retry").hidden = true;
   $("#status").textContent = "Loading and verifying the study index…";
   try {
     const r = await fetch("release.json");
@@ -447,8 +450,17 @@ async function loadIndex(focusRetry = false) {
     $("#retry").hidden = false;
   }
 }
-$("#retry").onclick = () =>
-  index ? loadCase(selected, "case") : loadIndex(true);
+$("#retry").onclick = async () => {
+  const retry = $("#retry");
+  if (retry.getAttribute("aria-disabled") === "true") return;
+  retry.setAttribute("aria-disabled", "true");
+  try {
+    if (index) await loadCase(selected, "case");
+    else await loadIndex(true);
+  } finally {
+    retry.removeAttribute("aria-disabled");
+  }
+};
 $("#search").oninput = () => {
   if (!index) return;
   stop();

@@ -613,3 +613,28 @@ button[aria-pressed="true"]:hover {
     position: static;
   }
 }
+
+@media (max-width: 400px) {
+  .opening h1, .review-main, .review-controls label {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+  .review-controls label {
+    overflow: clip;
+    overflow-clip-margin: 4px;
+  }
+  .review-controls label select {
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+@media (max-width: 400px) {
+  #study h2 {
+    min-width:0;
+    overflow-wrap: anywhere;
+  }
+}
